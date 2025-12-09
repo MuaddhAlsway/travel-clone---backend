@@ -1,6 +1,6 @@
 // src/App.jsx
 import { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { HashRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import axios from "axios";
 
 import Header from './components/Header';
@@ -17,30 +17,41 @@ import Contactus from './components/Contactus';
 import Footer from "./components/Footer";
 
 function App() {
+  // User authentication state
   const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem('isLoggedIn') === 'true');
 
-  // Backend state
+  // Backend data states
   const [places, setPlaces] = useState([]);
   const [blogs, setBlogs] = useState([]);
 
-  const API_BASE = "http://localhost:5000/api"; // your backend URL
+  // Backend base URL (update if using deployed backend)
+  const API_BASE = "http://localhost:5000/api";
 
-  // Fetch blogs and places from backend
+  // Fetch blogs and places from backend on mount
   useEffect(() => {
-    // Fetch blogs
-    axios.get(`${API_BASE}/blogs`)
-      .then(res => setBlogs(res.data))
-      .catch(err => console.error("Error fetching blogs:", err));
+    const fetchData = async () => {
+      try {
+        const blogsRes = await axios.get(`${API_BASE}/blogs`);
+        setBlogs(blogsRes.data);
+      } catch (err) {
+        console.error("Error fetching blogs:", err);
+      }
 
-    // Fetch places
-    axios.get(`${API_BASE}/places`)
-      .then(res => setPlaces(res.data))
-      .catch(err => console.error("Error fetching places:", err));
+      try {
+        const placesRes = await axios.get(`${API_BASE}/places`);
+        setPlaces(placesRes.data);
+      } catch (err) {
+        console.error("Error fetching places:", err);
+      }
+    };
+
+    fetchData();
   }, []);
 
   return (
     <Router>
       <Routes>
+        {/* Home Page */}
         <Route
           path="/"
           element={
@@ -57,8 +68,13 @@ function App() {
           }
         />
 
-        <Route path="/blog/:id" element={<BlogDetail blogs={blogs} />} />
+        {/* Blog Details */}
+        <Route
+          path="/blog/:id"
+          element={<BlogDetail blogs={blogs} />}
+        />
 
+        {/* Authentication */}
         <Route
           path="/login"
           element={isLoggedIn ? <Navigate to="/admin" /> : <Login setIsLoggedIn={setIsLoggedIn} />}
@@ -68,6 +84,7 @@ function App() {
           element={isLoggedIn ? <Navigate to="/admin" /> : <SignUp setIsLoggedIn={setIsLoggedIn} />}
         />
 
+        {/* Admin Panel (protected route) */}
         <Route
           path="/admin/*"
           element={
@@ -86,7 +103,16 @@ function App() {
           }
         />
 
-        <Route path="*" element={<h2>Page Not Found</h2>} />
+        {/* 404 Not Found */}
+        <Route
+          path="*"
+          element={
+            <div style={{ textAlign: "center", marginTop: "50px" }}>
+              <h2>Page Not Found</h2>
+              <p>The page you are looking for does not exist.</p>
+            </div>
+          }
+        />
       </Routes>
     </Router>
   );
