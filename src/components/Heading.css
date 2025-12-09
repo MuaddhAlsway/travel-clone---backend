@@ -1,0 +1,58 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+.videoContainer {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden; /* important to hide video edges */
+}
+
+.videoContainer video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* make the video fill the screen */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.highlight{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  text-align: center;
+    z-index: 10;
+        transform: translate(-50%, -50%);
+}
+.highlight h4{
+    font-size: 40px;
+  width: 100%;
+    font-family: "Fira Sans", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+    color: cornsilk;
+}
+.highlight button{
+     background-color: transparent;
+    border: 1px solid #fff;
+    padding: 10px 25px;
+    margin-top: 20px;
+    font-size: 18px;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;  
+}
+.highlight button:hover{
+     background-color: #f2f2f2;
+    border: 1px solid #fff;
+    padding: 10px 25px;
+    margin-top: 20px;
+    font-size: 18px;
+    border-radius: 4px;
+    color: black;
+    cursor: pointer;
+    transition: 0.3s;  
+}

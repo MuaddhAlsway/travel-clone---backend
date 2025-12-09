@@ -1,0 +1,48 @@
+.servicesWrapper {
+  padding: 40px 20px;
+  background: #f5f7fa;
+  text-align: center;
+}
+
+.servicesWrapper h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.servicesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.serviceCard {
+  background: #fff;
+  padding: 25px;
+  width: 250px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.serviceCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.serviceIcon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.serviceCard h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.serviceCard p {
+  font-size: 16px;
+  color: #555;
+}

@@ -1,0 +1,96 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;800&display=swap');
+:root{
+    --header:#012012;
+    --backgroundColor: #D4B483;
+}
+/* Container for the section */
+.titlePlace {
+    text-align: left;
+    margin-left: 30px;
+    margin-top: 80px;
+}
+
+.titlePlace h4 {
+    font-family: "Fira Sans", sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: #333;
+}
+
+/* Gallery container */
+.Gallary {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 30px;
+    overflow-x: auto;
+    padding: 30px;
+    scroll-behavior: smooth;
+}
+
+/* Remove default scrollbar style */
+.Gallary::-webkit-scrollbar {
+    height: 8px;
+}
+
+.Gallary::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Individual card */
+.Gallary div {
+    min-width: 250px; /* controls card size */
+    background: var(--header);
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    flex-shrink: 0; /* prevent shrinking in scroll */
+}
+
+.Gallary div:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* Images */
+.Gallary div img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Text content */
+.Gallary div p {
+    margin: 10px 0;
+    font-family: "Fira Sans", sans-serif;
+    color: var(--backgroundColor);
+}
+/* OurPlace */
+.Gallary .placeCard img {
+  width: 100%;
+  height: 200px; /* fix height */
+  object-fit: cover; /* crop and fit nicely */
+  border-radius: 8px;
+}
+
+/* BlogAdminPanel Preview */
+.adminPostsPreview .previewCard img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.Gallary div p:first-of-type {
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.Gallary div p:last-of-type {
+    color: var(--backgroundColor); /* star color */
+    font-size: 18px;
+}
